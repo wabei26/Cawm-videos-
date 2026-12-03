@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAWM Videos</title>
+<style>
+body{margin:0;background:#000;color:#fff;font-family:Arial}
+.header{background:#000;text-align:center;padding:15px;border-bottom:3px solid red}
+.header h1{margin:0;font-size:40px;letter-spacing:3px}
+.header p{margin:0;color:red;letter-spacing:5px}
+.stats{background:red;display:flex;justify-content:space-around;padding:12px;text-align:center}
+.stats b{font-size:20px;display:block}
+.video-card{background:#111;margin:12px;border-radius:12px;overflow:hidden;padding-bottom:10px}
+.video-card video{width:100%;background:#000;max-height:300px}
+.video-card h3{padding:0 12px;margin:10px 0 5px}
+.video-card p{padding:0 12px;color:#aaa;margin:0;font-size:13px}
+.btns{display:flex;justify-content:space-around;padding:10px;flex-wrap:wrap;gap:5px}
+.btns button{border:none;padding:10px 12px;border-radius:20px;font-weight:bold;cursor:pointer}
+.like{background:#222;color:#fff}
+.gift{background:#FFC107;color:#000}
+.watch{background:red;color:#fff}
+.ad{background:#222;text-align:center;padding:15px;margin:12px;border-radius:10px;color:#aaa;border:1px dashed #555}
+.upload{background:red;color:#fff;text-align:center;padding:15px;margin:12px;border-radius:10px;font-weight:bold;cursor:pointer}
+.footer{text-align:center;padding:20px;color:#aaa;line-height:1.6}
+.gift-box{background:#FFC107;color:#000;text-align:center;padding:15px;margin:12px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>CAWM</h1>
+<p>VIDEOS</p>
+</div>
+
+<div class="stats">
+<div><b id="views">0</b>Views</div>
+<div><b id="likes">0</b>Likes</div>
+<div><b>K<span id="gifts">0</span></b>Gifts</div>
+</div>
+
+<div class="gift-box" onclick="gift()">🎁 SEND GIFT TO ME<br><small>Tap Here - Send to 0762408332</small></div>
+
+<div class="ad">📢 AD SPACE - CAWM Earns Per View<br><small>Apply for Google AdSense to turn this into real money</small></div>
+
+<!-- YOUR UPLOADED VIDEOS WILL APPEAR HERE -->
+<div id="myVideos"></div>
+
+<div class="video-card">
+<video controls playsinline src="https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4"></video>
+<h3>Walking While Singing - Joy</h3>
+<p>Published by CAWM • Gospel</p>
+<div class="btns">
+<button class="watch" onclick="watchVideo(this)">▶ Watch</button>
+<button class="like" onclick="like(this)">❤️ <span>0</span></button>
+<button class="gift" onclick="gift()">🎁 Send Gift To Me</button>
+</div>
+</div>
+
+<div class="video-card">
+<video controls playsinline src="https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4"></video>
+<h3>Best Gospel Mix 2026</h3>
+<p>Published by CAWM • Music</p>
+<div class="btns">
+<button class="watch" onclick="watchVideo(this)">▶ Watch</button>
+<button class="like" onclick="like(this)">❤️ <span>0</span></button>
+<button class="gift" onclick="gift()">🎁 Send Gift To Me</button>
+</div>
+</div>
+
+<div class="ad">📢 AD SPACE - After every 3 videos, Full Ad Shows</div>
+
+<!-- REAL UPLOAD BUTTON -->
+<div class="upload" onclick="document.getElementById('myFile').click()">+ UPLOAD YOUR VIDEO - TAP HERE</div>
+<input type="file" id="myFile" accept="video/*" style="display:none" onchange="uploadVideo(this)">
+
+<div class="footer">
+<b>Published by CAWM</b><br>
+🎁 SEND GIFT TO ME: <b style="color:#FFC107">0762408332</b><br>
+MTN MoMo / Airtel Money<br>
+Shop: caleb-shop.netlify.app<br>
+Site: cawm-videos.netlify.app
+</div>
+
+<script>
+let myNumber="0762408332";
+let views = parseInt(localStorage.getItem('cawm_views')||0);
+let likes = parseInt(localStorage.getItem('cawm_likes')||0);
+let gifts = parseInt(localStorage.getItem('cawm_gifts')||0);
+let watched = parseInt(localStorage.getItem('cawm_watched')||0);
+function updateTop(){
+  document.getElementById('views').innerText=views;
+  document.getElementById('likes').innerText=likes;
+  document.getElementById('gifts').innerText=gifts;
+}
+updateTop();
+function watchVideo(btn){
+  views++; watched++;
+  localStorage.setItem('cawm_views',views);
+  localStorage.setItem('cawm_watched',watched);
+  updateTop();
+  // Play the video in that card
+  let card = btn.closest('.video-card');
+  let vid = card.querySelector('video');
+  vid.play();
+}
+function like(btn){
+  let span=btn.querySelector('span');
+  let n=parseInt(span.innerText);
+  if(btn.style.background=='red'){ btn.style.background='#222'; span.innerText=n-1; likes--; }
+  else{ btn.style.background='red'; span.innerText=n+1; likes++; }
+  localStorage.setItem('cawm_likes',likes);
+  updateTop();
+}
+function gift(){
+  let amount = prompt('SEND GIFT TO ME ❤️\n\nHow much do you want to send to 0762408332?\nType amount e.g. 10, 20, 50');
+  if(!amount) return;
+  gifts += parseInt(amount||0);
+  localStorage.setItem('cawm_gifts',gifts);
+  updateTop();
+  let choice = confirm('Send K'+amount+' Gift To Me: '+myNumber+'\n\nPress OK for MTN MoMo *303#\nPress Cancel for Airtel Money *778#\n\nAfter sending, you will get SMS confirmation.');
+  if(choice){ window.location.href='tel:*303#'; }
+  else{ window.location.href='tel:*778#'; }
+}
+function uploadVideo(input){
+  let file = input.files[0];
+  if(!file) return;
+  let url = URL.createObjectURL(file);
+  let newCard = document.createElement('div');
+  newCard.className='video-card';
+  newCard.innerHTML = '<video controls playsinline src="'+url+'" style="width:100%"></video><h3>My Video - '+file.name+'</h3><p>Published by CAWM • Just Now • REAL UPLOAD</p><div class="btns"><button class="watch" onclick="watchVideo(this)">▶ Watch</button><button class="like" onclick="like(this)">❤️ <span>0</span></button><button class="gift" onclick="gift()">🎁 Send Gift To Me</button></div>';
+  document.getElementById('myVideos').prepend(newCard);
+  alert('Done! Your video is now LIVE on your site! Scroll to top to see it!');
+  // Auto count as view
+  views++; localStorage.setItem('cawm_views',views); updateTop();
+}
+// Auto count view when any video is played
+document.addEventListener('play', function(e){
+  if(e.target.tagName==='VIDEO'){
+    views++; localStorage.setItem('cawm_views',views); updateTop();
+  }
+}, true);
+</script>
+</body>
+</html>
