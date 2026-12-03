@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAWM Videos</title>
+<style>
+body{margin:0;background:#000;color:#fff;font-family:Arial}
+.header{background:#000;text-align:center;padding:15px;border-bottom:3px solid red}
+.header h1{margin:0;font-size:40px;letter-spacing:3px}
+.header p{margin:0;color:red;letter-spacing:5px}
+.stats{background:red;display:flex;justify-content:space-around;padding:12px;text-align:center}
+.stats b{font-size:20px;display:block}
+.video-card{background:#111;margin:12px;border-radius:12px;overflow:hidden;padding-bottom:10px}
+.video-card video{width:100%;background:#000}
+.video-card h3{padding:0 12px;margin:10px 0 5px}
+.video-card p{padding:0 12px;color:#aaa;margin:0;font-size:13px}
+.btns{display:flex;justify-content:space-around;padding:10px}
+.btns button{border:none;padding:10px 15px;border-radius:20px;font-weight:bold;cursor:pointer}
+.like{background:#222;color:#fff}
+.gift{background:#FFC107;color:#000;font-size:13px}
+.watch{background:red;color:#fff}
+.ad{background:#222;text-align:center;padding:15px;margin:12px;border-radius:10px;color:#aaa;border:1px dashed #555}
+.upload{background:red;color:#fff;text-align:center;padding:15px;margin:12px;border-radius:10px;font-weight:bold}
+.footer{text-align:center;padding:20px;color:#aaa;line-height:1.6}
+.gift-box{background:#FFC107;color:#000;text-align:center;padding:15px;margin:12px;border-radius:10px;font-weight:bold;font-size:16px}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>CAWM</h1>
+<p>VIDEOS</p>
+</div>
+
+<div class="stats">
+<div><b id="views">0</b>Views</div>
+<div><b id="likes">0</b>Likes</div>
+<div><b>K<span id="gifts">0</span></b>Gifts</div>
+</div>
+
+<div class="gift-box" onclick="gift()">🎁 SEND GIFT TO ME<br><small>Tap Here - Send to 0762408332</small></div>
+
+<div class="ad">📢 AD SPACE - Your AdMob Ad Will Show Here<br><small>CAWM Earns Per View</small></div>
+
+<div class="video-card">
+<video controls poster="https://via.placeholder.com/400x220/111/fff?text=CAWM+VIDEOS" src="https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4"></video>
+<h3>Walking While Singing - Joy</h3>
+<p>Published by CAWM • Gospel</p>
+<div class="btns">
+<button class="watch" onclick="watch()">▶ Watch</button>
+<button class="like" onclick="like(this)">❤️ <span>0</span></button>
+<button class="gift" onclick="gift()">🎁 Send Gift To Me</button>
+</div>
+</div>
+
+<div class="video-card">
+<video controls poster="https://via.placeholder.com/400x220/222/fff?text=Best+Gospel+Mix" src="https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4"></video>
+<h3>Best Gospel Mix 2026</h3>
+<p>Published by CAWM • Music</p>
+<div class="btns">
+<button class="watch" onclick="watch()">▶ Watch</button>
+<button class="like" onclick="like(this)">❤️ <span>0</span></button>
+<button class="gift" onclick="gift()">🎁 Send Gift To Me</button>
+</div>
+</div>
+
+<div class="ad">📢 AD SPACE - After every 3 videos, Full Ad Shows</div>
+
+<div class="upload" onclick="alert('Upload coming soon! Send your video to CAWM on WhatsApp for now.')">+ UPLOAD YOUR VIDEO</div>
+
+<div class="footer">
+<b>Published by CAWM</b><br>
+🎁 SEND GIFT TO ME: <b style="color:#FFC107">0762408332</b><br>
+MTN MoMo / Airtel Money<br>
+Shop: caleb-shop.netlify.app
+</div>
+
+<script>
+let views=0, likes=0, gifts=0, watched=0;
+let myNumber="0762408332";
+function watch(){
+ views++; watched++;
+ document.getElementById('views').innerText=views;
+ if(watched % 3 == 0){
+   alert('📢 AD: Thanks for watching 3 videos! This is where CAWM earns.');
+ }
+}
+function like(btn){
+ let span=btn.querySelector('span');
+ let n=parseInt(span.innerText);
+ if(btn.style.background=='red'){ btn.style.background='#222'; span.innerText=n-1; likes--; }
+ else{ btn.style.background='red'; span.innerText=n+1; likes++; }
+ document.getElementById('likes').innerText=likes;
+}
+function gift(){
+ let choice=confirm('SEND GIFT TO ME ❤️\n\nSupport CAWM Videos\nSend to: '+myNumber+'\n\nPress OK for MTN MoMo *303#\nPress Cancel for Airtel Money *778#');
+ if(choice){ gifts+=10; window.location.href='tel:*303#'; }
+ else{ gifts+=10; window.location.href='tel:*778#'; }
+ document.getElementById('gifts').innerText=gifts;
+ alert('Thank you! Send Gift To Me: '+myNumber+'\nGod Bless You!');
+}
+</script>
+</body>
+</html>
